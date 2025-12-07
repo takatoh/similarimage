@@ -9,3 +9,5 @@
 rdoc/
 pkg/
 .ruby-version
+
+Gemfile.lock
