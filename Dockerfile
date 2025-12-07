@@ -10,9 +10,10 @@ RUN apt-get update \
     build-essential \
     pkg-config \
     imagemagick \
-#  && bundle install \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
+
+RUN bundle install
 
 ENV LANG=ja_JP.UTF-8
 
