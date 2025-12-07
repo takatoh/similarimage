@@ -7,6 +7,8 @@ module SimilarImage::Subcommand
 
   class MakeIndexCommand < Subcommand
 
+    IMAGE_TYPES = %w[.jpg .jpeg .png]
+
     def initialize
       @options ={}
       @parser = OptionParser.new do |opt|
@@ -38,7 +40,7 @@ module SimilarImage::Subcommand
 
       Find.find(dir) do |f|
         f = Pathname.new(f)
-        next unless f.file?
+        next unless (f.file? && IMAGE_TYPES.include?(f.extname))
         fr = @options[:prefix] ? f.relative_path_from(@options[:prefix]) : f
         next if index[fr.to_s]
         $stderr.puts f.to_s
