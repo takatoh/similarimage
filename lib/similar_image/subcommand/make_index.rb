@@ -1,3 +1,5 @@
+require 'find'
+require 'pathname'
 require 'similar_image/subcommand/base'
 
 
