@@ -23,7 +23,4 @@ SPEC = Gem::Specification.new do |s|
                            lib/similar_image/version.rb
                          )
   s.require_path     = "lib"
-  s.has_rdoc         = true
-  s.rdoc_options     = %w( -c utf-8 --main SimilarImage --line-numbers )
-#  s.extra_rdoc_files = %w( README )
 end
