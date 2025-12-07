@@ -7,9 +7,7 @@
 
 require 'similar_image'
 require 'similar_image/subcommand'
-require 'find'
 require 'erb'
-require 'pathname'
 require 'optparse'
 
 
