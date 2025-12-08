@@ -1,4 +1,4 @@
-FROM ruby:3.4.5-bookworm
+FROM ruby:3.4.5-slim-bookworm
 
 WORKDIR /app
 
@@ -10,6 +10,7 @@ RUN apt-get update \
     build-essential \
     pkg-config \
     imagemagick \
+    libmagickwand-dev \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
