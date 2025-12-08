@@ -23,9 +23,9 @@ module SimilarImage::Subcommand
         opt.on('--html-prefix=URL', 'Add prefix for URL.'){|v|
           @options[:html_prefix] = v
         }
-        opt.on('--sombrero-url=URL', 'Link to Sombrero.'){|v|
-          @options[:sombrero_url] = v
-        }
+        #opt.on('--sombrero-url=URL', 'Link to Sombrero.'){|v|
+        #  @options[:sombrero_url] = v
+        #}
         opt.on_tail('-h', '--help', 'Show this massage.'){
           print help
           exit 0
@@ -47,7 +47,7 @@ module SimilarImage::Subcommand
     <tr>
       <td><b>ORIGINAL</b></td>
       <td><img src="<%= @orig_image_url %>" /></td>
-      <td><a href="<%= @orig_sombrero_url %>" target="_blank"><%= @orig_sombrero_url %></a></td>
+      <!-- <td><a href="<%= @orig_sombrero_url %>" target="_blank"><%= @orig_sombrero_url %></a></td> -->
     </tr>
     <%- @result.each do |r| -%>
     <tr>
@@ -78,21 +78,21 @@ EOT
       if @options[:html]
         if @options[:html_prefix]
           @orig_image_url = File.join(@options[:html_prefix], @orig_image)
-          @orig_sombrero_url = @orig_image_url
+          #@orig_sombrero_url = @orig_image_url
           @result.map! do |r|
             file_url = File.join(@options[:html_prefix], r[1])
             [r[0], file_url, file_url]
           end
-          if @options[:sombrero_url]
-            md5 = /[0-9a-f]{32}/.match(@orig_image_url)[0]
-            @orig_sombrero_url = File.join(@options[:sombrero_url], 'photo/md5', md5)
-            @result.map! do |r|
-              md5 = /[0-9a-f]{32}/.match(r[1])[0]
-              sombrero_url = File.join(@options[:sombrero_url], "photo/md5", md5)
-              r[2] = sombrero_url
-              r
-            end
-          end
+          #if @options[:sombrero_url]
+          #  md5 = /[0-9a-f]{32}/.match(@orig_image_url)[0]
+          #  @orig_sombrero_url = File.join(@options[:sombrero_url], 'photo/md5', md5)
+          #  @result.map! do |r|
+          #    md5 = /[0-9a-f]{32}/.match(r[1])[0]
+          #    sombrero_url = File.join(@options[:sombrero_url], "photo/md5", md5)
+          #    r[2] = sombrero_url
+          #    r
+          #  end
+          #end
         else
           @orig_image_url = @orig_image
           @result.map!{|r| [r[0], r[1], r[1]] }
@@ -108,9 +108,9 @@ EOT
         @result.each do |i|
           path = if @options[:html_prefix]
             File.join(@options[:html_prefix], i[1])
-          elsif @options[:sombrero_url]
-            md5 = /[0-9a-f]{32}/.match(i[1])[0]
-            File.join(@options[:sombrero_url], "photo/md5", md5)
+          #elsif @options[:sombrero_url]
+          #  md5 = /[0-9a-f]{32}/.match(i[1])[0]
+          #  File.join(@options[:sombrero_url], "photo/md5", md5)
           else
             i[1]
           end
